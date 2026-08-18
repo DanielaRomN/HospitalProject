@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Consultas{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    {% if edit_consulta %}
+                        <i class="bi bi-pencil-square"></i> Editar Consulta
+                    {% else %}
+                        <i class="bi bi-clipboard2-pulse"></i> Registrar Consulta
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('guardar_consulta') }}">
+                    {% if edit_consulta %}
+                        <input type="hidden" name="consulta_id" value="{{ edit_consulta._id }}">
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Cita</label>
+                        <select name="cita_id" class="form-select" required>
+                            <option value="">Seleccione...</option>
+                            {% for c in citas %}
+                                <option value="{{ c._id }}" 
+                                    {% if edit_consulta and edit_consulta.cita_id == c._id %}selected{% endif %}>
+                                    ID: {{ c._id }} - {{ c.fecha }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Sintomas</label>
+                        <textarea name="sintomas" class="form-control" rows="2">{{ edit_consulta.sintomas if edit_consulta else '' }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Signos Vitales</label>
+                        <input type="text" name="signos_vitales" class="form-control" 
+                               value="{{ edit_consulta.signos_vitales if edit_consulta else '' }}"
+                               placeholder="Ej: Temp: 36.5°C, Presion: 120/80">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Notas</label>
+                        <textarea name="notas" class="form-control" rows="3">{{ edit_consulta.notas if edit_consulta else '' }}</textarea>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> Guardar
+                        </button>
+                        <a href="{{ url_for('consultas') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Lista de Consultas</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cita</th>
+                                <th>Sintomas</th>
+                                <th>Signos</th>
+                                <th>Notas</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for c in consultas %}
+                            <tr>
+                                <td><strong>#{{ c.id_num }}</strong></td>
+                                <td>#{{ c.cita_id_num or 'N/A' }}</td>
+                                <td>{{ c.sintomas|truncate(25) }}</td>
+                                <td>{{ c.signos_vitales|truncate(20) }}</td>
+                                <td>{{ c.notas|truncate(25) }}</td>
+                                <td>
+                                    <a href="{{ url_for('editar_consulta', id=c._id) }}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{{ url_for('eliminar_consulta', id=c._id) }}" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('¿Eliminar esta consulta?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

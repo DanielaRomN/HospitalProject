@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Pacientes{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    {% if edit_paciente %}
+                        <i class="bi bi-pencil-square"></i> Editar Paciente
+                    {% else %}
+                        <i class="bi bi-person-plus"></i> Registrar Paciente
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('guardar_paciente') }}">
+                    {% if edit_paciente %}
+                        <input type="hidden" name="paciente_id" value="{{ edit_paciente._id }}">
+                    {% endif %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" name="nombre" class="form-control" 
+                                   value="{{ edit_paciente.nombre if edit_paciente else '' }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellido</label>
+                            <input type="text" name="apellido" class="form-control" 
+                                   value="{{ edit_paciente.apellido if edit_paciente else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Fecha Nacimiento</label>
+                        <input type="date" name="fecha_nac" class="form-control" 
+                               value="{{ edit_paciente.fecha_nac if edit_paciente else '' }}">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Genero (M/F)</label>
+                            <input type="text" name="genero" class="form-control" 
+                                   value="{{ edit_paciente.genero if edit_paciente else '' }}" maxlength="1">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Telefono</label>
+                            <input type="text" name="telefono" class="form-control" 
+                                   value="{{ edit_paciente.telefono if edit_paciente else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" 
+                               value="{{ edit_paciente.email if edit_paciente else '' }}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Direccion</label>
+                        <input type="text" name="direccion" class="form-control" 
+                               value="{{ edit_paciente.direccion if edit_paciente else '' }}">
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save"></i> Guardar
+                        </button>
+                        <a href="{{ url_for('pacientes') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Lista de Pacientes</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Fecha Nac</th>
+                                <th>Genero</th>
+                                <th>Telefono</th>
+                                <th>Email</th>
+                                <th>Direccion</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in pacientes %}
+                            <tr>
+                                <td><strong>{{ p.id_display }}</strong></td>
+                                <td>{{ p.nombre }}</td>
+                                <td>{{ p.apellido }}</td>
+                                <td>{{ p.fecha_nac }}</td>
+                                <td>{{ p.genero }}</td>
+                                <td>{{ p.telefono }}</td>
+                                <td>{{ p.email }}</td>
+                                <td>{{ p.direccion|truncate(20) }}</td>
+                                <td>
+                                    <a href="{{ url_for('editar_paciente', id=p._id) }}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{{ url_for('eliminar_paciente', id=p._id) }}" class="btn btn-sm btn-danger" 
+                                    onclick="return confirm('¿Eliminar este paciente?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

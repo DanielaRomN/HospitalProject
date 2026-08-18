@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Diagnosticos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    {% if edit_diagnostico %}
+                        <i class="bi bi-pencil-square"></i> Editar Diagnostico
+                    {% else %}
+                        <i class="bi bi-file-medical"></i> Registrar Diagnostico
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('guardar_diagnostico') }}">
+                    {% if edit_diagnostico %}
+                        <input type="hidden" name="diagnostico_id" value="{{ edit_diagnostico._id }}">
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Consulta</label>
+                        <select name="consulta_id" class="form-select" required>
+                            <option value="">Seleccione...</option>
+                            {% for c in consultas %}
+                                <option value="{{ c._id }}"
+                                    {% if edit_diagnostico and edit_diagnostico.consulta_id == c._id %}selected{% endif %}>
+                                    ID: {{ c._id }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Codigo CIE-10</label>
+                        <input type="text" name="codigo_cie10" class="form-control" 
+                               value="{{ edit_diagnostico.codigo_cie10 if edit_diagnostico else '' }}"
+                               placeholder="Ej: I10, E11, J06">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Descripcion</label>
+                        <input type="text" name="descripcion" class="form-control" 
+                               value="{{ edit_diagnostico.descripcion if edit_diagnostico else '' }}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Gravedad</label>
+                        <select name="gravedad" class="form-select">
+                            <option value="Baja" {% if edit_diagnostico and edit_diagnostico.gravedad == 'Baja' %}selected{% endif %}>Baja</option>
+                            <option value="Media" {% if edit_diagnostico and edit_diagnostico.gravedad == 'Media' %}selected{% endif %}>Media</option>
+                            <option value="Alta" {% if edit_diagnostico and edit_diagnostico.gravedad == 'Alta' %}selected{% endif %}>Alta</option>
+                            <option value="Critica" {% if edit_diagnostico and edit_diagnostico.gravedad == 'Critica' %}selected{% endif %}>Critica</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save"></i> Guardar
+                        </button>
+                        <a href="{{ url_for('diagnosticos') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Lista de Diagnosticos</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Consulta</th>
+                                <th>Codigo</th>
+                                <th>Descripcion</th>
+                                <th>Gravedad</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for d in diagnosticos %}
+                            <tr>
+                                <td><strong>#{{ d.id_num }}</strong></td>
+                                <td>#{{ d.consulta_id_num or 'N/A' }}</td>
+                                <td>{{ d.codigo_cie10 }}</td>
+                                <td>{{ d.descripcion|truncate(25) }}</td>
+                                <td>
+                                    <span class="badge {% if d.gravedad in ['Alta', 'Critica'] %}bg-danger{% elif d.gravedad == 'Media' %}bg-warning{% else %}bg-success{% endif %}">
+                                        {{ d.gravedad }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('editar_diagnostico', id=d._id) }}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{{ url_for('eliminar_diagnostico', id=d._id) }}" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('¿Eliminar este diagnostico?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

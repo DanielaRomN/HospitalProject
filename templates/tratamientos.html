@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Tratamientos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    {% if edit_tratamiento %}
+                        <i class="bi bi-pencil-square"></i> Editar Tratamiento
+                    {% else %}
+                        <i class="bi bi-capsule"></i> Registrar Tratamiento
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('guardar_tratamiento') }}">
+                    {% if edit_tratamiento %}
+                        <input type="hidden" name="tratamiento_id" value="{{ edit_tratamiento._id }}">
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Diagnostico</label>
+                        <select name="diagnostico_id" class="form-select" required>
+                            <option value="">Seleccione...</option>
+                            {% for d in diagnosticos %}
+                                <option value="{{ d._id }}"
+                                    {% if edit_tratamiento and edit_tratamiento.diagnostico_id == d._id %}selected{% endif %}>
+                                    ID: {{ d._id }} - {{ d.descripcion|truncate(20) }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Medicamento</label>
+                        <input type="text" name="medicamento" class="form-control" 
+                               value="{{ edit_tratamiento.medicamento if edit_tratamiento else '' }}">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Dosis</label>
+                            <input type="text" name="dosis" class="form-control" 
+                                   value="{{ edit_tratamiento.dosis if edit_tratamiento else '' }}"
+                                   placeholder="Ej: 1 comprimido">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Frecuencia</label>
+                            <input type="text" name="frecuencia" class="form-control" 
+                                   value="{{ edit_tratamiento.frecuencia if edit_tratamiento else '' }}"
+                                   placeholder="Ej: Cada 8 horas">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Duracion</label>
+                        <input type="text" name="duracion" class="form-control" 
+                               value="{{ edit_tratamiento.duracion if edit_tratamiento else '' }}"
+                               placeholder="Ej: 7 dias">
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-save"></i> Guardar
+                        </button>
+                        <a href="{{ url_for('tratamientos') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Lista de Tratamientos</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Diagnostico</th>
+                                <th>Medicamento</th>
+                                <th>Dosis</th>
+                                <th>Frecuencia</th>
+                                <th>Duracion</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for t in tratamientos %}
+                            <tr>
+                                <td><strong>#{{ t.id_num }}</strong></td>
+                                <td>#{{ t.diagnostico_id_num or 'N/A' }}</td>
+                                <td>{{ t.medicamento }}</td>
+                                <td>{{ t.dosis }}</td>
+                                <td>{{ t.frecuencia }}</td>
+                                <td>{{ t.duracion }}</td>
+                                <td>
+                                    <a href="{{ url_for('editar_tratamiento', id=t._id) }}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{{ url_for('eliminar_tratamiento', id=t._id) }}" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('¿Eliminar este tratamiento?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mb-4">
+        <h1 class="display-4">Sistema Integral de Gestion Hospitalaria</h1>
+        <p class="lead">Seleccione un modulo del menu superior para comenzar</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-people display-1"></i>
+                <h2 class="card-title">{{ stats.pacientes }}</h2>
+                <p class="card-text">Pacientes Registrados</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-person-badge display-1"></i>
+                <h2 class="card-title">{{ stats.medicos }}</h2>
+                <p class="card-text">Medicos Activos</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-calendar-event display-1"></i>
+                <h2 class="card-title">{{ stats.citas }}</h2>
+                <p class="card-text">Citas Programadas</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-hospital display-1"></i>
+                <h2 class="card-title">{{ stats.hospitalizaciones }}</h2>
+                <p class="card-text">Hospitalizaciones</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

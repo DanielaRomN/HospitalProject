@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Reportes{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4"><i class="bi bi-bar-chart-fill"></i> Reportes y Analisis</h2>
+
+<!-- Estadísticas -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body text-center">
+                <h3>{{ stats.pacientes }}</h3>
+                <p>Pacientes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <h3>{{ stats.medicos }}</h3>
+                <p>Medicos</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger">
+            <div class="card-body text-center">
+                <h3>{{ stats.citas }}</h3>
+                <p>Citas</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body text-center">
+                <h3>{{ stats.hospitalizaciones }}</h3>
+                <p>Hospitalizaciones</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Graficas 1 por fila para mejor visualizacion -->
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Relación: Días de hospitalización vs Costo</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename='images/regresion.png') }}" class="img-fluid" alt="Regresion" style="max-width: 100%;">
+                <p class="mt-3 text-muted">
+                    <strong>¿Qué significa?</strong> Por cada día adicional que un paciente permanece hospitalizado, 
+                    el costo de atención aumenta de forma constante. Esta relación permite al hospital 
+                    calcular presupuestos más precisos y anticipar gastos.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Factores que influyen en la cancelación de citas</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename='images/clasificacion.png') }}" class="img-fluid" alt="Clasificacion" style="max-width: 100%;">
+                <p class="mt-3 text-muted">
+                    <strong>¿Qué significa?</strong> Las citas programadas con muchos días de anticipación 
+                    tienen mayor riesgo de cancelarse. También influye la edad del paciente. 
+                    Esto sugiere que implementar recordatorios podría reducir significativamente las cancelaciones.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Perfiles de pacientes por comportamiento</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename='images/clustering.png') }}" class="img-fluid" alt="Clustering" style="max-width: 100%;">
+                <p class="mt-3 text-muted">
+                    <strong>¿Qué significa?</strong> Los pacientes se pueden agrupar en 4 perfiles según sus hábitos: 
+                    quienes generan alto gasto (adultos mayores con muchas consultas), quienes son preventivos (jóvenes con chequeos), 
+                    quienes son crónicos (hospitalizaciones frecuentes) y quienes son urgentes (condiciones agudas). 
+                    Esto permite dar atención más personalizada a cada grupo.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">Tendencia de pacientes atendidos</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename='images/tendencia.png') }}" class="img-fluid" alt="Tendencia" style="max-width: 100%;">
+                <p class="mt-3 text-muted">
+                    <strong>¿Qué significa?</strong> Muestra cómo varía el número de pacientes día a día. 
+                    La línea roja indica el promedio diario. Esto ayuda a identificar días con mayor demanda 
+                    y planificar mejor la asignación de personal y recursos.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Demanda por especialidad médica</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename='images/especialidades.png') }}" class="img-fluid" alt="Especialidades" style="max-width: 100%;">
+                <p class="mt-3 text-muted">
+                    <strong>¿Qué significa?</strong> Cardiología y Traumatología son las especialidades con mayor demanda. 
+                    Esto indica que el hospital debería considerar ampliar horarios o contratar más médicos 
+                    en estas áreas para reducir tiempos de espera.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Relación: Pacientes vs Ingresos</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename='images/doble_eje.png') }}" class="img-fluid" alt="Doble Eje" style="max-width: 100%;">
+                <p class="mt-3 text-muted">
+                    <strong>¿Qué significa?</strong> A más pacientes atendidos, mayores ingresos genera el hospital. 
+                    Esta relación directa confirma que la capacidad de atención impacta directamente 
+                    en la salud financiera de la institución.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">¿Cuántos perfiles de pacientes existen?</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename='images/codo.png') }}" class="img-fluid" alt="Codo" style="max-width: 100%;">
+                <p class="mt-3 text-muted">
+                    <strong>¿Qué significa?</strong> Ambas técnicas (Método del Codo e Índice de Silueta) 
+                    coinciden en que 4 es el número ideal de perfiles de pacientes. 
+                    Esto confirma que la segmentación en 4 grupos es la más adecuada para entender 
+                    los diferentes comportamientos de los pacientes.
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

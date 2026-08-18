@@ -1,0 +1,7 @@
+flask
+pymongo
+dnspython
+pandas
+numpy
+matplotlib
+scikit-learn

@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Hospitalizacion{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">
+                    {% if edit_hospitalizacion %}
+                        <i class="bi bi-pencil-square"></i> Editar Hospitalizacion
+                    {% else %}
+                        <i class="bi bi-hospital"></i> Registrar Hospitalizacion
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('guardar_hospitalizacion') }}">
+                    {% if edit_hospitalizacion %}
+                        <input type="hidden" name="hosp_id" value="{{ edit_hospitalizacion._id }}">
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Paciente</label>
+                        <select name="paciente_id" class="form-select" required>
+                            <option value="">Seleccione...</option>
+                            {% for p in pacientes %}
+                                <option value="{{ p._id }}"
+                                    {% if edit_hospitalizacion and edit_hospitalizacion.paciente_id == p._id %}selected{% endif %}>
+                                    {{ p.nombre }} {{ p.apellido }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Fecha Ingreso</label>
+                            <input type="date" name="fecha_ingreso" class="form-control" 
+                                   value="{{ edit_hospitalizacion.fecha_ingreso if edit_hospitalizacion else '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Fecha Alta</label>
+                            <input type="date" name="fecha_alta" class="form-control" 
+                                   value="{{ edit_hospitalizacion.fecha_alta if edit_hospitalizacion else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Cama</label>
+                        <input type="text" name="cama" class="form-control" 
+                               value="{{ edit_hospitalizacion.cama if edit_hospitalizacion else '' }}"
+                               placeholder="Ej: A101, B203">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Motivo</label>
+                        <select name="motivo" class="form-select">
+                            <option value="Cirugia programada" {% if edit_hospitalizacion and edit_hospitalizacion.motivo == 'Cirugia programada' %}selected{% endif %}>Cirugia programada</option>
+                            <option value="Emergencia" {% if edit_hospitalizacion and edit_hospitalizacion.motivo == 'Emergencia' %}selected{% endif %}>Emergencia</option>
+                            <option value="Observacion" {% if edit_hospitalizacion and edit_hospitalizacion.motivo == 'Observacion' %}selected{% endif %}>Observacion</option>
+                            <option value="Tratamiento intensivo" {% if edit_hospitalizacion and edit_hospitalizacion.motivo == 'Tratamiento intensivo' %}selected{% endif %}>Tratamiento intensivo</option>
+                            <option value="Parto" {% if edit_hospitalizacion and edit_hospitalizacion.motivo == 'Parto' %}selected{% endif %}>Parto</option>
+                            <option value="Rehabilitacion" {% if edit_hospitalizacion and edit_hospitalizacion.motivo == 'Rehabilitacion' %}selected{% endif %}>Rehabilitacion</option>
+                        </select>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-save"></i> Guardar
+                        </button>
+                        <a href="{{ url_for('hospitalizacion') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Lista de Hospitalizaciones</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Paciente</th>
+                                <th>Ingreso</th>
+                                <th>Alta</th>
+                                <th>Cama</th>
+                                <th>Motivo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for h in hospitalizaciones %}
+                            <tr>
+                                <td><strong>#{{ h.id_num }}</strong></td>
+                                <td>{{ h.paciente_nombre }}</td>
+                                <td>{{ h.fecha_ingreso }}</td>
+                                <td>{{ h.fecha_alta }}</td>
+                                <td>{{ h.cama }}</td>
+                                <td>{{ h.motivo }}</td>
+                                <td>
+                                    <a href="{{ url_for('editar_hospitalizacion', id=h._id) }}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{{ url_for('eliminar_hospitalizacion', id=h._id) }}" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('¿Eliminar esta hospitalizacion?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

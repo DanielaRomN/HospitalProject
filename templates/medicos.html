@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Medicos{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    {% if edit_medico %}
+                        <i class="bi bi-pencil-square"></i> Editar Medico
+                    {% else %}
+                        <i class="bi bi-person-badge"></i> Registrar Medico
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('guardar_medico') }}">
+                    {% if edit_medico %}
+                        <input type="hidden" name="medico_id" value="{{ edit_medico._id }}">
+                    {% endif %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" name="nombre" class="form-control" 
+                                   value="{{ edit_medico.nombre if edit_medico else '' }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellido</label>
+                            <input type="text" name="apellido" class="form-control" 
+                                   value="{{ edit_medico.apellido if edit_medico else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Especialidad</label>
+                        <input type="text" name="especialidad" class="form-control" 
+                               value="{{ edit_medico.especialidad if edit_medico else '' }}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Cedula Profesional</label>
+                        <input type="text" name="cedula" class="form-control" 
+                               value="{{ edit_medico.cedula if edit_medico else '' }}">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Telefono</label>
+                            <input type="text" name="telefono" class="form-control" 
+                                   value="{{ edit_medico.telefono if edit_medico else '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" 
+                                   value="{{ edit_medico.email if edit_medico else '' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save"></i> Guardar
+                        </button>
+                        <a href="{{ url_for('medicos') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-list-ul"></i> Lista de Medicos</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Especialidad</th>
+                                <th>Cedula</th>
+                                <th>Telefono</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for m in medicos %}
+                            <tr>
+                                <td><strong>{{ m.id_display }}</strong></td>
+                                <td>{{ m.nombre }}</td>
+                                <td>{{ m.apellido }}</td>
+                                <td>{{ m.especialidad }}</td>
+                                <td>{{ m.cedula }}</td>
+                                <td>{{ m.telefono }}</td>
+                                <td>{{ m.email }}</td>
+                                <td>
+                                    <a href="{{ url_for('editar_medico', id=m._id) }}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{{ url_for('eliminar_medico', id=m._id) }}" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('¿Eliminar este medico?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
